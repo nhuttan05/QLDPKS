@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gia Minh Hotel - Tài Liệu Hướng Dẫn Vận Hành</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0BB783;
+            --primary-dark: #088F66;
+            --sidebar-bg: #1E1E2D;
+            --sidebar-active: #1B1B28;
+            --text-main: #3F4254;
+            --text-light: #B5B5C3;
+            --bg-body: #F5F8FA;
+            --border-color: #EFF2F5;
+            --card-shadow: 0 0 20px 0 rgba(76, 87, 125, 0.02);
+
+            --room-empty: #85CE44;
+            --room-used: #FFC107;
+            --room-cleaning: #DC3545;
+            --room-booked: #17A2B8;
+            --room-due: #FD7E14;
+            --room-maintenance: #6C757D;
+
+            --header-h: 70px;
+            --sidebar-w: 280px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: var(--sidebar-w);
+            background: var(--sidebar-bg);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .brand {
+            height: var(--header-h);
+            display: flex;
+            align-items: center;
+            padding: 0 25px;
+            background: rgba(0,0,0,0.2);
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .brand i { color: var(--primary); margin-right: 10px; font-size: 22px; }
+
+        .nav-menu {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+        .nav-menu::-webkit-scrollbar { width: 4px; }
+        .nav-menu::-webkit-scrollbar-thumb { background: #3B3B54; border-radius: 2px; }
+
+        .nav-group-title {
+            padding: 15px 25px 5px;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #5E6278;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 25px;
+            color: #A2A3B7;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-link:hover { color: #fff; background: rgba(255,255,255,0.04); }
+        
+        .nav-link.active {
+            background: var(--sidebar-active);
+            color: var(--primary);
+            border-left-color: var(--primary);
+        }
+        
+        .nav-link i { width: 24px; font-size: 16px; margin-right: 8px; }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .header {
+            height: var(--header-h);
+            background: #fff;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            box-shadow: var(--card-shadow);
+            z-index: 10;
+        }
+
+        .search-box { position: relative; width: 350px; }
+        .search-box input {
+            width: 100%;
+            height: 40px;
+            padding: 0 15px 0 40px;
+            background: var(--bg-body);
+            border: 1px solid transparent;
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--text-main);
+            transition: 0.3s;
+        }
+        .search-box input:focus { background: #fff; border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(11, 183, 131, 0.1); }
+        .search-box i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-light); }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .user-info { text-align: right; }
+        .user-name { font-weight: 700; font-size: 14px; }
+        .user-role { font-size: 12px; color: var(--text-light); }
+        .user-avatar {
+            width: 40px; height: 40px;
+            background: #E8FFF3; color: var(--primary);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700;
+        }
+
+        .scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+            scroll-behavior: smooth;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding-bottom: 300px; }
+
+        section { margin-bottom: 50px; scroll-margin-top: 90px; }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed #E4E6EF;
+        }
+        .section-icon {
+            width: 45px; height: 45px;
+            background: #F5F8FA; color: var(--primary);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; margin-right: 15px;
+        }
+        h2 { font-size: 22px; color: var(--text-main); font-weight: 700; margin: 0; }
+        .section-desc { font-size: 13px; color: var(--text-light); margin-top: 4px; font-weight: 500; }
+
+        p, li { font-size: 14px; line-height: 1.6; color: #5E6278; margin-bottom: 10px; }
+        ul { padding-left: 20px; }
+
+        .key-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; margin-top: 15px; }
+        .key-card {
+            background: #FAFAFA; border: 1px solid #F0F0F0;
+            padding: 15px; border-radius: 8px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        kbd {
+            background: #fff; border: 1px solid #d1d3e2; border-radius: 4px;
+            box-shadow: 0 2px 0 #d1d3e2; color: #333;
+            font-family: monospace; font-weight: 700; padding: 2px 7px; font-size: 12px;
+        }
+
+        .room-status-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px; margin: 20px 0;
+        }
+        .status-item {
+            padding: 15px; border-radius: 8px; color: white;
+            text-align: center; position: relative; overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .status-item i { font-size: 24px; margin-bottom: 8px; display: block; opacity: 0.9; }
+        .status-name { font-weight: 700; font-size: 13px; text-transform: uppercase; }
+        .status-desc { font-size: 11px; opacity: 0.9; margin-top: 4px; display: block; }
+
+        .timeline { position: relative; padding-left: 30px; margin-top: 25px; }
+        .timeline::before {
+            content: ''; position: absolute; left: 9px; top: 5px; bottom: 0;
+            width: 2px; background: #E4E6EF;
+        }
+        .step { position: relative; margin-bottom: 30px; }
+        .step-dot {
+            position: absolute; left: -30px; top: 0;
+            width: 20px; height: 20px;
+            background: var(--primary); border: 4px solid #E8FFF3;
+            border-radius: 50%; box-shadow: 0 0 0 1px var(--primary);
+        }
+        .step-title { font-weight: 700; font-size: 15px; margin-bottom: 5px; color: var(--text-main); }
+        .step-content { background: #F9F9F9; padding: 15px; border-radius: 8px; border: 1px solid #EEE; }
+
+        .ui-btn {
+            display: inline-block; padding: 2px 8px; border-radius: 4px;
+            font-size: 11px; font-weight: 700; color: #fff; vertical-align: middle;
+        }
+
+        .alert-box {
+            padding: 15px; border-radius: 8px; font-size: 14px;
+            display: flex; gap: 15px; align-items: flex-start; margin-top: 20px;
+        }
+        .alert-warning { background: #FFF4DE; border: 1px dashed #FFA800; color: #FFA800; }
+        .alert-danger { background: #FFE2E5; border: 1px dashed #F1416C; color: #F1416C; }
+        .alert-info { background: #E1F0FF; border: 1px dashed #009EF7; color: #009EF7; }
+
+    </style>
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+    <div class="brand">
+        <i class="fa-solid fa-hotel"></i> GIA MINH
+    </div>
+    
+    <div class="nav-menu">
+        <div class="nav-group-title">Tổng quan</div>
+        <a href="#intro" class="nav-link active"><i class="fa-solid fa-house"></i> Giới thiệu</a>
+        <a href="#hotkeys" class="nav-link"><i class="fa-solid fa-keyboard"></i> Phím tắt hệ thống</a>
+
+        <div class="nav-group-title">Nghiệp vụ phòng</div>
+        <a href="#room-map" class="nav-link"><i class="fa-solid fa-border-all"></i> Sơ đồ & Trạng thái</a>
+        <a href="#check-in" class="nav-link"><i class="fa-solid fa-user-check"></i> Quy trình Nhận phòng</a>
+        <a href="#services" class="nav-link"><i class="fa-solid fa-bell-concierge"></i> Thêm Dịch vụ</a>
+        <a href="#check-out" class="nav-link"><i class="fa-solid fa-file-invoice-dollar"></i> Quy trình Trả phòng</a>
+
+        <div class="nav-group-title">Tiện ích & Hỗ trợ</div>
+        <a href="#customers" class="nav-link"><i class="fa-solid fa-address-book"></i> Tra cứu Khách hàng</a>
+        <a href="#troubleshoot" class="nav-link"><i class="fa-solid fa-screwdriver-wrench"></i> Xử lý sự cố</a>
+    </div>
+</div>
+
+<div class="main-content">
+    <div class="header">
+        <div class="search-box">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Tìm kiếm hướng dẫn (VD: Dọn phòng)...">
+        </div>
+        <div class="user-profile">
+            <div class="user-info">
+                <div class="user-name">Nhân viên Lễ tân</div>
+                <div class="user-role">Đang trực tuyến</div>
+            </div>
+            <div class="user-avatar">NV</div>
+        </div>
+    </div>
+
+    <div class="scroll-area" id="scrollArea">
+        <div class="container">
+
+            <section id="intro">
+                <div class="card" style="background: linear-gradient(135deg, #0BB783 0%, #056043 100%); color: white; border: none;">
+                    <h1 style="font-size: 26px; margin-bottom: 10px;">Xin chào! 👋</h1>
+                    <p style="color: rgba(255,255,255,0.9); font-size: 15px;">
+                        Chào mừng bạn đến với Cổng thông tin hướng dẫn vận hành phần mềm Khách sạn Gia Minh.
+                        <br>Tài liệu này được thiết kế để giúp bạn nắm bắt nghiệp vụ nhanh nhất.
+                    </p>
+                    <div style="margin-top: 20px;">
+                        <span class="ui-btn" style="background: rgba(255,255,255,0.2); padding: 5px 15px; font-size: 12px;">Phiên bản v4.0</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="hotkeys">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fa-solid fa-keyboard"></i></div>
+                    <div>
+                        <h2>Phím Tắt Hệ Thống</h2>
+                        <div class="section-desc">Thao tác nhanh giúp tăng 50% hiệu suất làm việc</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="key-grid">
+                        <div class="key-card"><span>Làm mới (Refresh)</span> <kbd>F5</kbd></div>
+                        <div class="key-card"><span>Đặt phòng nhanh</span> <kbd>Ctrl + N</kbd></div>
+                        <div class="key-card"><span>Toàn màn hình</span> <kbd>F11</kbd></div>
+                        <div class="key-card"><span>Ẩn/Hiện Menu</span> <kbd>Ctrl + B</kbd></div>
+                        <div class="key-card"><span>Chuyển chế độ Sáng/Tối</span> <kbd>Ctrl + T</kbd></div>
+                        <div class="key-card"><span>Hồ sơ cá nhân</span> <kbd>Ctrl + U</kbd></div>
+                        <div class="key-card"><span>Tab: Sơ đồ phòng</span> <kbd>Ctrl + 2</kbd></div>
+                        <div class="key-card"><span>Tab: Đặt phòng</span> <kbd>Ctrl + 3</kbd></div>
+                        <div class="key-card"><span>Thoát / Đăng xuất</span> <kbd>ESC</kbd></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="room-map">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fa-solid fa-th-large"></i></div>
+                    <div>
+                        <h2>Sơ Đồ & Trạng Thái Phòng</h2>
+                        <div class="section-desc">Ý nghĩa màu sắc và quy định phân quyền</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <p>Hệ thống sử dụng 6 màu sắc để biểu thị trạng thái thời gian thực:</p>
+                    
+                    <div class="room-status-grid">
+                        <div class="status-item" style="background: var(--room-empty);">
+                            <i class="fa-solid fa-door-open"></i>
+                            <div class="status-name">TRỐNG</div>
+                            <span class="status-desc">Sẵn sàng đón khách</span>
+                        </div>
+                        <div class="status-item" style="background: var(--room-used); color: #333;">
+                            <i class="fa-solid fa-user-check"></i>
+                            <div class="status-name">ĐANG Ở</div>
+                            <span class="status-desc">Khách đang lưu trú</span>
+                        </div>
+                        <div class="status-item" style="background: var(--room-cleaning);">
+                            <i class="fa-solid fa-broom"></i>
+                            <div class="status-name">ĐANG DỌN</div>
+                            <span class="status-desc">Chưa sẵn sàng</span>
+                        </div>
+                        <div class="status-item" style="background: var(--room-booked);">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <div class="status-name">ĐẶT TRƯỚC</div>
+                            <span class="status-desc">Khách sắp đến</span>
+                        </div>
+                        <div class="status-item" style="background: var(--room-due);">
+                            <i class="fa-solid fa-clock"></i>
+                            <div class="status-name">TỚI HẠN</div>
+                            <span class="status-desc">Quá giờ trả phòng</span>
+                        </div>
+                        <div class="status-item" style="background: var(--room-maintenance);">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                            <div class="status-name">BẢO TRÌ</div>
+                            <span class="status-desc">Ngưng phục vụ</span>
+                        </div>
+                    </div>
+
+                    <div style="background: #F9F9F9; padding: 20px; border-radius: 8px; border: 1px solid #EEE;">
+                        <strong style="color: var(--text-main); font-size: 15px;"><i class="fa-solid fa-mouse-pointer"></i> Thao tác Chuột phải (Context Menu)</strong>
+                        <ul style="margin-top: 10px; margin-left: 20px; color: #5E6278;">
+                            <li><strong>Đánh dấu dọn dẹp:</strong> Chuyển trạng thái sang màu Đỏ.</li>
+                            <li><strong>Báo bảo trì:</strong> Đánh dấu phòng hỏng hóc (Màu xám).</li>
+                            <li><strong>Báo cáo đã dọn xong:</strong> Chuyển từ Đỏ -> Xanh (Sẵn sàng).</li>
+                        </ul>
+                    </div>
+
+                    <div class="alert-box alert-danger">
+                        <i class="fa-solid fa-shield-halved" style="font-size: 20px;"></i>
+                        <div>
+                            <strong>Lưu ý về Phân Quyền:</strong><br>
+                            Nhân viên Lễ tân (LT) <b>KHÔNG</b> có quyền thêm, sửa, xóa phòng hoặc tầng. Các nút chức năng <em>"Thêm Phòng"</em>, <em>"Thêm Tầng"</em>, <em>"Sửa Hàng Loạt"</em> sẽ bị vô hiệu hóa hoặc ẩn đi đối với tài khoản Lễ tân. Chỉ Quản lý (QL) mới có quyền này.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="check-in">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fa-solid fa-user-plus"></i></div>
+                    <div>
+                        <h2>Quy Trình Nhận Phòng</h2>
+                        <div class="section-desc">Hướng dẫn Check-in khách lẻ và khách đoàn</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="timeline">
+                        <div class="step">
+                            <div class="step-dot"></div>
+                            <div class="step-title">Bước 1: Chọn Phòng</div>
+                            <div class="step-content">
+                                Tại màn hình Sơ đồ, click chuột trái vào phòng màu <span class="ui-btn" style="background: var(--room-empty);">Xanh lá</span>.
+                                <br><em>Mẹo:</em> Giữ phím <b>Ctrl</b> để chọn nhiều phòng cùng lúc cho khách đoàn.
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-dot"></div>
+                            <div class="step-title">Bước 2: Định danh Khách hàng</div>
+                            <div class="step-content">
+                                Nhập số CCCD/CMND vào ô tìm kiếm:
+                                <ul>
+                                    <li><b>Khách cũ:</b> Hệ thống tự điền Họ tên & SĐT.</li>
+                                    <li><b>Khách mới:</b> Bắt buộc nhập đầy đủ <b>Họ tên</b>, <b>Ngày sinh</b> (Yêu cầu > 18 tuổi).</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-dot"></div>
+                            <div class="step-title">Bước 3: Xác nhận Thuê</div>
+                            <div class="step-content">
+                                Chọn hình thức thuê (Theo giờ / Qua đêm / Theo ngày).
+                                <br>Nhấn nút <span class="ui-btn" style="background: var(--primary);">Thuê Phòng</span> để mở phòng. Trạng thái chuyển sang <span class="ui-btn" style="background: var(--room-used); color: #333;">Vàng</span>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="services">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fa-solid fa-bell-concierge"></i></div>
+                    <div>
+                        <h2>Thêm Dịch Vụ</h2>
+                        <div class="section-desc">Gọi món, nước uống, giặt ủi</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <p>Thực hiện khi khách đang lưu trú có nhu cầu gọi thêm đồ:</p>
+                    <ol style="margin-left: 20px; line-height: 2;">
+                        <li>Chọn phòng đang có khách (Màu vàng).</li>
+                        <li>Tại panel bên phải, tìm tên dịch vụ (Ví dụ: "Sting", "Mì bò").</li>
+                        <li>Nhập số lượng -> Nhấn nút <b>Thêm</b>.</li>
+                    </ol>
+                    <div class="alert-box alert-info">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <div>Tiền dịch vụ sẽ được tự động cộng dồn vào hóa đơn tổng. Khách không cần thanh toán ngay lúc gọi đồ.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="check-out">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fa-solid fa-receipt"></i></div>
+                    <div>
+                        <h2>Quy Trình Trả Phòng</h2>
+                        <div class="section-desc">Thanh toán và Xuất hóa đơn</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="timeline">
+                        <div class="step">
+                            <div class="step-dot"></div>
+                            <div class="step-title">Bước 1: Chọn phòng trả</div>
+                            <div class="step-content">
+                                Chọn phòng cần trả (Có thể là màu Vàng hoặc màu Cam - Tới hạn). Nhấn nút <span class="ui-btn" style="background: #FFC107; color: #000;">Trả phòng</span>.
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-dot"></div>
+                            <div class="step-title">Bước 2: Kiểm tra Hóa đơn</div>
+                            <div class="step-content">
+                                Hệ thống hiển thị bảng chi tiết:
+                                <ul>
+                                    <li>Tiền phòng (Tính tự động theo giờ check-in).</li>
+                                    <li>Tiền dịch vụ đã sử dụng.</li>
+                                    <li>Phụ thu hoặc Giảm giá (nếu có).</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-dot"></div>
+                            <div class="step-title">Bước 3: Thanh toán & In</div>
+                            <div class="step-content">
+                                Nhận tiền từ khách. Nhấn <span class="ui-btn" style="background: var(--primary);">Thanh toán & In</span>.
+                                <br>Phòng sẽ tự động chuyển sang màu <span class="ui-btn" style="background: var(--room-cleaning);">Đỏ (Đang dọn)</span>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="customers">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fa-solid fa-users"></i></div>
+                    <div>
+                        <h2>Tra Cứu Khách Hàng</h2>
+                        <div class="section-desc">Quản lý thông tin và lịch sử lưu trú</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <p>Sử dụng tính năng <b>Live Search</b> để tìm nhanh:</p>
+                    <ul>
+                        <li>Gõ Tên hoặc Số điện thoại vào ô tìm kiếm.</li>
+                        <li>Kết quả sẽ hiển thị ngay lập tức sau 0.5 giây.</li>
+                        <li>Nhấn nút <b>Lịch sử</b> để xem các lần thuê trước đó (Xác định khách quen/VIP).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="troubleshoot">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fa-solid fa-circle-question"></i></div>
+                    <div>
+                        <h2>Xử Lý Sự Cố Thường Gặp</h2>
+                        <div class="section-desc">Hướng dẫn tự khắc phục lỗi cơ bản</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 20px; border-bottom: 1px dashed #eee; padding-bottom: 15px;">
+                            <strong><i class="fa-solid fa-question-circle" style="color:#FFA800"></i> Phòng thực tế đã dọn xong nhưng trên phần mềm vẫn báo Đỏ?</strong>
+                            <br><span style="color: #777; display: block; margin-top: 5px;">-> Click chuột phải vào phòng đó -> Chọn "Báo cáo đã dọn xong".</span>
+                        </li>
+                        <li style="margin-bottom: 20px; border-bottom: 1px dashed #eee; padding-bottom: 15px;">
+                            <strong><i class="fa-solid fa-question-circle" style="color:#FFA800"></i> Không tìm thấy thông tin khách hàng cũ?</strong>
+                            <br><span style="color: #777; display: block; margin-top: 5px;">-> Kiểm tra lại số CMND/CCCD. Nếu khách đổi số điện thoại, hãy tìm bằng tên và cập nhật lại SĐT mới.</span>
+                        </li>
+                        <li>
+                            <strong><i class="fa-solid fa-question-circle" style="color:#FFA800"></i> Phần mềm không phản hồi (Đơ)?</strong>
+                            <br><span style="color: #777; display: block; margin-top: 5px;">-> Nhấn phím <b>F5</b> để làm mới dữ liệu. Nếu vẫn lỗi, hãy tắt và mở lại ứng dụng.</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    // Logic Scroll Spy (Cuộn đến đâu Sidebar sáng đến đó)
+    const scrollArea = document.getElementById('scrollArea');
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    scrollArea.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            // Kích hoạt khi cuộn đến 1/3 section
+            if (scrollArea.scrollTop >= (sectionTop - 200)) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href').includes(current)) {
+                link.classList.add('active');
+                // Tự động cuộn sidebar theo
+                link.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        });
+    });
+
+    // Logic Tìm kiếm (Filter)
+    document.getElementById('searchInput').addEventListener('keyup', function(e) {
+        const term = e.target.value.toLowerCase();
+        sections.forEach(sec => {
+            const text = sec.innerText.toLowerCase();
+            if(text.includes(term) || term === '') {
+                sec.style.display = 'block';
+            } else {
+                sec.style.display = 'none';
+            }
+        });
+    });
+
+    // Smooth Scroll khi click Menu
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetSection = document.getElementById(targetId);
+            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+</script>
+
+</body>
+</html>

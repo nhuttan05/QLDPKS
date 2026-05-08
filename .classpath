@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-17">
+		<attributes>
+			<attribute name="maven.pomderived" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="src" output="target/classes" path="src/main/java">
+		<attributes>
+			<attribute name="optional" value="true"/>
+			<attribute name="maven.pomderived" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry excluding="**" kind="src" output="target/classes" path="src/main/resources">
+		<attributes>
+			<attribute name="maven.pomderived" value="true"/>
+			<attribute name="optional" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="src" path="lib"/>
+	<classpathentry kind="lib" path="C:/Users/LENOVO/eclipse-workspace/PTUD_Nhom5_QuanLiDatPhongKhachSanGiaMinh/lib/sqljdbc42.jar"/>
+	<classpathentry kind="lib" path="C:/Users/LENOVO/eclipse-workspace/PTUD_Nhom5_QuanLiDatPhongKhachSanGiaMinh/lib/jcalendar-1.4-javadoc.jar"/>
+	<classpathentry kind="lib" path="C:/Users/LENOVO/eclipse-workspace/PTUD_Nhom5_QuanLiDatPhongKhachSanGiaMinh/lib/flatlaf-3.4.1-javadoc.jar"/>
+	<classpathentry kind="lib" path="C:/Users/LENOVO/eclipse-workspace/PTUD_Nhom5_QuanLiDatPhongKhachSanGiaMinh/lib/flatlaf-3.4.1.jar"/>
+	<classpathentry kind="lib" path="C:/Users/LENOVO/eclipse-workspace/PTUD_Nhom5_QuanLiDatPhongKhachSanGiaMinh/lib/jackson-annotations-2.17.1.jar"/>
+	<classpathentry kind="lib" path="C:/Users/LENOVO/eclipse-workspace/PTUD_Nhom5_QuanLiDatPhongKhachSanGiaMinh/lib/jackson-core-2.17.1.jar"/>
+	<classpathentry kind="lib" path="C:/Users/LENOVO/eclipse-workspace/PTUD_Nhom5_QuanLiDatPhongKhachSanGiaMinh/lib/jackson-databind-2.17.1.jar"/>
+	<classpathentry kind="lib" path="lib/jbcrypt-0.4.jar"/>
+	<classpathentry kind="lib" path="lib/jcalendar-1.4.jar"/>
+	<classpathentry kind="lib" path="lib/commons-9.3.0.jar"/>
+	<classpathentry kind="lib" path="lib/java-client-9.3.0.jar"/>
+	<classpathentry kind="lib" path="lib/kernel-9.3.0.jar"/>
+	<classpathentry kind="lib" path="lib/layout-9.3.0.jar"/>
+	<classpathentry kind="lib" path="lib/slf4j-api-2.0.13.jar"/>
+	<classpathentry kind="lib" path="lib/slf4j-simple-2.0.13.jar"/>
+	<classpathentry kind="lib" path="lib/java-client-9.3.0-all.jar"/>
+	<classpathentry kind="lib" path="lib/java-client-9.3.0-javadoc.jar"/>
+	<classpathentry kind="lib" path="lib/itext-pdfa-5.5.9.jar"/>
+	<classpathentry kind="lib" path="lib/io-9.3.0.jar"/>
+	<classpathentry kind="lib" path="lib/jakarta.mail-2.0.2.jar"/>
+	<classpathentry kind="lib" path="lib/jakarta.activation-2.0.1.jar"/>
+	<classpathentry kind="src" output="target/test-classes" path="src/test/java">
+		<attributes>
+			<attribute name="optional" value="true"/>
+			<attribute name="maven.pomderived" value="true"/>
+			<attribute name="test" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry excluding="**" kind="src" output="target/test-classes" path="src/test/resources">
+		<attributes>
+			<attribute name="maven.pomderived" value="true"/>
+			<attribute name="test" value="true"/>
+			<attribute name="optional" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="con" path="org.eclipse.m2e.MAVEN2_CLASSPATH_CONTAINER">
+		<attributes>
+			<attribute name="maven.pomderived" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="src" path="target/generated-sources/annotations">
+		<attributes>
+			<attribute name="optional" value="true"/>
+			<attribute name="maven.pomderived" value="true"/>
+			<attribute name="ignore_optional_problems" value="true"/>
+			<attribute name="m2e-apt" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="src" output="target/test-classes" path="target/generated-test-sources/test-annotations">
+		<attributes>
+			<attribute name="optional" value="true"/>
+			<attribute name="maven.pomderived" value="true"/>
+			<attribute name="ignore_optional_problems" value="true"/>
+			<attribute name="m2e-apt" value="true"/>
+			<attribute name="test" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="output" path="target/classes"/>
+</classpath>

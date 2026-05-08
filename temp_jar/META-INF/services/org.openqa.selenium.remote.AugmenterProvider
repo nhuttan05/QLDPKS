@@ -1,0 +1,2 @@
+org.openqa.selenium.bidi.BiDiProvider
+org.openqa.selenium.devtools.DevToolsProvider
